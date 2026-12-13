@@ -1,4 +1,4 @@
-@vite(['resources/js/admin/images.js'])
+@vite(['resources/js/admin/images.js', 'resources/js/admin/place-map.js'])
 <style>
     /* Barre « Enregistrer / Annuler » fixée en bas (pages avec $formActionsAreSticky) : seulement quand le
        formulaire a des modifications non enregistrées. Sinon, elle reste à sa place, en bas du formulaire. */

@@ -21,6 +21,13 @@
 .agenda-map .maplibregl-ctrl-attrib { font-size: .6875rem; line-height: 1.4; }
 .agenda-map .maplibregl-ctrl-attrib.maplibregl-compact-show { padding: 2px 26px 2px 8px; }
 .map-hint { margin: 0; font-size: .875rem; color: $ink-soft; }
+// Trop étroit pour mettre la colonne de gauche à côté des séances : les filtres passent au-dessus, sans la carte
+// (elle prendrait toute la largeur). Seuil gardé identique à MAP_MEDIA dans resources/js/modules/agenda.js.
+// Après la règle de .agenda-map-wrap, sinon son « display: flex » l'emporte.
+@media (max-width: 1099.98px) {
+  .agenda-aside { flex-basis: 100%; }
+  .agenda-map-wrap { display: none; }
+}
 .map-pin {
   position: relative; width: 36px; height: 36px; border-radius: 50%; border: 2px solid #fff; color: #fff; cursor: pointer;
   display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba($night, .35);

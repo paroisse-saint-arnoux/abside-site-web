@@ -15,6 +15,7 @@ use App\Models\Place;
 use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -81,5 +82,31 @@ class AdminFormsTest extends TestCase
         Livewire::test(ListEvents::class)->assertOk()->assertSee('Au nom de la mère');
         Livewire::test(ManagePlaces::class)->assertOk()->assertSee('Église Saint-Étienne');
         Livewire::test(ManageKeywords::class)->assertOk();
+    }
+
+    public function test_place_form_locates_the_address_and_shows_a_map(): void
+    {
+        Http::fake(['api-adresse.data.gouv.fr/*' => Http::response(['features' => [[
+            'geometry' => ['coordinates' => [7.2817, 43.7003]],
+            'properties' => ['score' => 0.9],
+        ]]])]);
+
+        $page = Livewire::test(ManagePlaces::class)->mountAction('create')
+            ->fillForm(['name' => 'Église Saint-Martin', 'address' => '2 rue Saint-Martin', 'postal_code' => '06300', 'city' => 'Nice'])
+            ->assertSchemaStateSet(['latitude' => 43.7003, 'longitude' => 7.2817]);
+
+        // Repère déplacé sur la carte : la position corrigée est gardée.
+        $page->fillForm(['latitude' => 43.7011, 'longitude' => 7.2799])->callMountedAction()->assertHasNoFormErrors();
+
+        $place = Place::firstWhere('name', 'Église Saint-Martin');
+        $this->assertSame([43.7011, 7.2799], [$place->latitude, $place->longitude]);
+    }
+
+    public function test_place_map_is_bound_to_the_neighbouring_coordinates(): void
+    {
+        $html = view('filament.forms.place-map', ['getStatePath' => fn () => 'mountedActions.0.data.map'])->render();
+
+        $this->assertStringContainsString("\$wire.\$entangle('mountedActions.0.data.latitude')", $html);
+        $this->assertStringContainsString("\$wire.\$entangle('mountedActions.0.data.longitude')", $html);
     }
 }

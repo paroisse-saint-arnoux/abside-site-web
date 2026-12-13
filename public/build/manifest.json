@@ -1,4 +1,8 @@
 {
+  "_preload-helper-odF-skvc.js": {
+    "file": "assets/preload-helper-odF-skvc.js",
+    "name": "preload-helper"
+  },
   "_rolldown-runtime-WkwZ5CU-.js": {
     "file": "assets/rolldown-runtime-WkwZ5CU-.js",
     "name": "rolldown-runtime"
@@ -52,13 +56,27 @@
       "assets/images-cx_wrqbx.css"
     ]
   },
+  "resources/js/admin/place-map.js": {
+    "file": "assets/place-map-D-bX-NsL.js",
+    "name": "place-map",
+    "src": "resources/js/admin/place-map.js",
+    "isEntry": true,
+    "imports": [
+      "_rolldown-runtime-WkwZ5CU-.js",
+      "_preload-helper-odF-skvc.js"
+    ],
+    "dynamicImports": [
+      "node_modules/maplibre-gl/dist/maplibre-gl.js"
+    ]
+  },
   "resources/js/app.js": {
-    "file": "assets/app-BmbxDvac.js",
+    "file": "assets/app-COtqBaOX.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
     "imports": [
-      "_rolldown-runtime-WkwZ5CU-.js"
+      "_rolldown-runtime-WkwZ5CU-.js",
+      "_preload-helper-odF-skvc.js"
     ],
     "dynamicImports": [
       "node_modules/maplibre-gl/dist/maplibre-gl.js"
@@ -76,7 +94,7 @@
     ]
   },
   "resources/scss/app.scss": {
-    "file": "assets/app-fxONlOik.css",
+    "file": "assets/app-Ls6MsMp7.css",
     "name": "app",
     "names": [
       "app.css"
@@ -85,7 +103,7 @@
     "isEntry": true
   },
   "resources/scss/preview.scss": {
-    "file": "assets/preview-jB44MjvC.css",
+    "file": "assets/preview-3CQRHx-Y.css",
     "name": "preview",
     "names": [
       "preview.css"

@@ -38,8 +38,8 @@ npm run build                              # build de production dans public/bui
 - Logo : `public/images/logo-abside.svg` (bleu) et `logo-abside-blanc.svg`. Le fichier source blanc (`L'abside_Blanc.svg`) n'a pas le même cadrage que la version bleue (dessin décalé d'environ 20 unités vers le haut) : son `viewBox` est recadré sur son propre dessin (`100.5 120 412 290`).
 
 ### Navigation
-- En-tête : logo, « Tout l'agenda », bouton « Soutenir », puis les **six types** en grand (Théâtre, Conférences, Concerts, Expos, Visites guidées, Événements = tout le reste) → agenda filtré (`/agenda?type=…`). Sur téléphone : deux lignes de trois, réparties sur toute la largeur ; les quatre blocs de l'accueil en deux lignes de deux.
-- Agenda sur téléphone : ni carte, ni filtres, ni « À venir / Passés » (seulement les séances).
+- En-tête : logo, « Tout l'agenda », bouton « Soutenir », puis les **six types** en grand (Théâtre, Conférences, Concerts, Expos, Visites guidées, Événements = tout le reste) → agenda filtré (`/agenda?type=…`). Sur téléphone : deux lignes de trois, réparties sur toute la largeur. Les quatre blocs de l'accueil : une ligne de quatre, sinon (sous 1100 px) deux lignes de deux, jamais trois plus un.
+- Agenda sur téléphone : ni carte, ni filtres, ni « À venir / Passés » (seulement les séances). Sous 1100 px, les filtres passent au-dessus des séances et la carte est masquée (elle ne prend jamais toute la largeur) ; MapLibre n'est chargé que si elle est visible.
 - Pied de page : Qui sommes-nous, Contact et presse, Soutenir l'association, réseaux, coordonnées, mentions légales, confidentialité.
 - Bande « Recevoir les informations de L'Abside » (newsletter) sur chaque page.
 
@@ -50,7 +50,9 @@ npm run build                              # build de production dans public/bui
 ### Événements (étape 2, 05/11/2026)
 - Modèle : `Event` (type, lieu, mots clés, chapô, description Markdown, photo, affiche, galerie, **caractéristiques** clé/valeur ≤ 6, partenaires, entrée, inscription, mise en avant, exergue, brouillon/publié + lien d'aperçu), `EventDate` (**une ligne par séance**, sous-titre facultatif), `Place` (nom, adresse, GPS), `Keyword` (page facultative).
 - Dates : séances saisies une à une, ou **horaires récurrents** (période, jours, créneaux, fermetures) → séances générées à chaque enregistrement (`Event::regenerateRecurringDates`).
-- Lieux : coordonnées GPS recherchées automatiquement à partir de l'adresse (`App\Support\Geocoder`, API Adresse de l'État, gratuite).
+- Lieux : coordonnées GPS recherchées automatiquement à partir de l'adresse (`App\Support\Geocoder`, API Adresse de l'État, gratuite), dès la saisie dans le formulaire ; carte sous les champs (`filament/forms/place-map`, `resources/js/admin/place-map.js`) avec un repère à déplacer (ou un clic) pour corriger le point.
+- Liste des événements (admin) : colonnes secondaires masquées sur petit écran ; « Modifier » toujours visible, Voir / Dupliquer / Inscrits (Excel) dans un menu.
+- Titres des descriptions (`.prose`) : h1 à h3 en Marcellus, plus grands que le chapô ; le bouton « Titre » de l'éditeur insère un h1.
 - Ligne de résultat de l'agenda : 112 px de haut (bloc date 96 px, visuel 220 × 112 recadré au centre).
 - **Agenda** (`/agenda`, `App\Support\Agenda`) : filtres type, mois, mot clé, lieu, zone de carte (`?type=&mois=&mot-cle=&lieu=&zone=&passes=1`), filtrés en mémoire ; chaque filtre compte ses résultats avec les autres filtres actifs. Sans JS : liens et formulaire ; avec JS (`resources/js/modules/agenda.js`) : rechargement partiel (en-tête `X-Agenda: 1` → JSON). Filtres de zone, de lieu ou de mois en `noindex`.
 - **Carte** : MapLibre GL + tuiles **OpenFreeMap** (style positron, gratuites, sans clé), couleurs retouchées à la charte. Déplacer ou zoomer ajoute « Recherche par lieu » ; le retirer recentre sur tous les lieux. Sans WebGL, la carte est masquée.

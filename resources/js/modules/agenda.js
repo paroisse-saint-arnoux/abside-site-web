@@ -13,6 +13,9 @@ const PAINT = {
     building: ['fill-color', '#E6DCC4'],
 };
 
+// Largeur à partir de laquelle la carte est affichée (identique à _agenda.scss).
+const MAP_MEDIA = matchMedia('(min-width: 1100px)');
+
 export async function initAgenda() {
     const root = document.querySelector('[data-agenda]');
     if (!root) return;
@@ -86,76 +89,86 @@ export async function initAgenda() {
 
     addEventListener('popstate', () => load(location.href, { push: false }));
 
-    // Carte masquée (téléphone) : on ne charge pas MapLibre.
-    if (!mapEl || !mapEl.offsetParent) return;
-    const { default: maplibregl } = await import('maplibre-gl');
-    await import('maplibre-gl/dist/maplibre-gl.css');
-
-    try {
-        map = new maplibregl.Map({
-            container: mapEl,
-            style: STYLE,
-            center: [7.15, 43.7],
-            zoom: 9,
-            attributionControl: { compact: true },
-        });
-    } catch {
-        // Navigateur sans WebGL : on retire la carte, les filtres par lieu restent disponibles.
-        mapEl.closest('.agenda-map-wrap')?.remove();
-        return;
-    }
-    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
-    map.on('load', () => {
-        // La mention des sources s'ouvre d'elle-même au chargement : on la garde repliée derrière le bouton « i ».
-        mapEl.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
-        Object.entries(PAINT).forEach(([layer, [prop, value]]) => map.getLayer(layer) && map.setPaintProperty(layer, prop, value));
-    });
-
-    drawPins = () => {
-        markers.forEach((m) => m.remove());
-        markers = pins.map((p) => {
-            const el = document.createElement('div');
-            el.className = 'map-pin';
-            el.style.background = p.color;
-            el.title = `${p.name}, ${p.city}`;
-            el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p.icon}"/></svg>${p.count > 1 ? `<span class="count">${p.count}</span>` : ''}`;
-            return new maplibregl.Marker({ element: el })
-                .setLngLat([p.lng, p.lat])
-                .setPopup(new maplibregl.Popup({ offset: 22, closeButton: false }).setText(`${p.name}, ${p.city} · ${p.count} date${p.count > 1 ? 's' : ''}`))
-                .addTo(map);
-        });
+    // Carte masquée (fenêtre étroite, téléphone) : MapLibre n'est chargé que lorsqu'elle devient visible.
+    if (!mapEl) return;
+    if (mapEl.offsetParent) return startMap();
+    const onResize = () => {
+        if (!mapEl.offsetParent) return;
+        MAP_MEDIA.removeEventListener('change', onResize);
+        startMap();
     };
+    MAP_MEDIA.addEventListener('change', onResize);
 
-    fitAll = () => {
-        if (!pins.length) return;
-        const bounds = new maplibregl.LngLatBounds();
-        pins.forEach((p) => bounds.extend([p.lng, p.lat]));
-        moving = true;
-        map.fitBounds(bounds, { padding: 60, maxZoom: 13, duration: 600 });
-    };
+    async function startMap() {
+        const { default: maplibregl } = await import('maplibre-gl');
+        await import('maplibre-gl/dist/maplibre-gl.css');
 
-    // Vue de départ : la zone demandée dans l'adresse, sinon tous les lieux.
-    const zone = mapEl.dataset.zone?.split(',').map(Number);
-    if (zone?.length === 4) {
-        moving = true;
-        map.fitBounds([[zone[0], zone[1]], [zone[2], zone[3]]], { duration: 0 });
-    } else {
-        fitAll();
-    }
-    drawPins();
-
-    map.on('moveend', (e) => {
-        if (moving || !e.originalEvent) {
-            moving = false;
+        try {
+            map = new maplibregl.Map({
+                container: mapEl,
+                style: STYLE,
+                center: [7.15, 43.7],
+                zoom: 9,
+                attributionControl: { compact: true },
+            });
+        } catch {
+            // Navigateur sans WebGL : on retire la carte, les filtres par lieu restent disponibles.
+            mapEl.closest('.agenda-map-wrap')?.remove();
             return;
         }
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-            const b = map.getBounds();
-            const url = new URL(location.href);
-            url.searchParams.set('zone', [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].map((n) => n.toFixed(4)).join(','));
-            url.searchParams.delete('nb');
-            load(url.toString());
-        }, 350);
-    });
+        map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+        map.on('load', () => {
+            // La mention des sources s'ouvre d'elle-même au chargement : on la garde repliée derrière le bouton « i ».
+            mapEl.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
+            Object.entries(PAINT).forEach(([layer, [prop, value]]) => map.getLayer(layer) && map.setPaintProperty(layer, prop, value));
+        });
+
+        drawPins = () => {
+            markers.forEach((m) => m.remove());
+            markers = pins.map((p) => {
+                const el = document.createElement('div');
+                el.className = 'map-pin';
+                el.style.background = p.color;
+                el.title = `${p.name}, ${p.city}`;
+                el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p.icon}"/></svg>${p.count > 1 ? `<span class="count">${p.count}</span>` : ''}`;
+                return new maplibregl.Marker({ element: el })
+                    .setLngLat([p.lng, p.lat])
+                    .setPopup(new maplibregl.Popup({ offset: 22, closeButton: false }).setText(`${p.name}, ${p.city} · ${p.count} date${p.count > 1 ? 's' : ''}`))
+                    .addTo(map);
+            });
+        };
+
+        fitAll = () => {
+            if (!pins.length) return;
+            const bounds = new maplibregl.LngLatBounds();
+            pins.forEach((p) => bounds.extend([p.lng, p.lat]));
+            moving = true;
+            map.fitBounds(bounds, { padding: 60, maxZoom: 13, duration: 600 });
+        };
+
+        // Vue de départ : la zone demandée dans l'adresse, sinon tous les lieux.
+        const zone = mapEl.dataset.zone?.split(',').map(Number);
+        if (zone?.length === 4) {
+            moving = true;
+            map.fitBounds([[zone[0], zone[1]], [zone[2], zone[3]]], { duration: 0 });
+        } else {
+            fitAll();
+        }
+        drawPins();
+
+        map.on('moveend', (e) => {
+            if (moving || !e.originalEvent) {
+                moving = false;
+                return;
+            }
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                const b = map.getBounds();
+                const url = new URL(location.href);
+                url.searchParams.set('zone', [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].map((n) => n.toFixed(4)).join(','));
+                url.searchParams.delete('nb');
+                load(url.toString());
+            }, 350);
+        });
+    }
 }
