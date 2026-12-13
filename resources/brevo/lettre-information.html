@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<title>Les prochains rendez-vous de L'Abside</title>
+<!--
+  Modèle de la lettre d'information, écrit pour être converti dans l'éditeur
+  glisser-déposer de Brevo : une ligne du tableau de 600 px = une section de l'éditeur.
+  Texte d'aperçu (previewText) : Théâtre, conférences, concerts et visites dans les
+  églises des Alpes-Maritimes : nos prochains rendez-vous.
+-->
+<style>
+  body { margin: 0; padding: 0; background-color: #FDF8EC; -webkit-text-size-adjust: 100%; }
+  img { border: 0; display: block; height: auto; }
+</style>
+</head>
+<body style="margin:0px;padding:0px;background-color:#FDF8EC;">
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FDF8EC;">
+<tr><td align="center" style="padding:0px 10px 0px 10px;">
+
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;">
+
+  <!-- En-tête : voûte bleu nuit et logo blanc -->
+  <tr><td align="center" bgcolor="#152E47" style="background-color:#152E47;border-radius:300px 300px 0px 0px;padding:44px 20px 30px 20px;">
+    <a href="https://abside-culture.fr/" data-role="logo"><img src="https://abside-culture.fr/images/logo-abside-blanc.png" width="142" alt="L'Abside" style="width:142px;max-width:142px;margin:0px auto;"></a>
+  </td></tr>
+
+  <!-- Filet ocre -->
+  <tr><td bgcolor="#E9BE4A" style="background-color:#E9BE4A;padding:3px 0px 3px 0px;font-size:0px;line-height:0px;">&nbsp;</td></tr>
+
+  <!-- Introduction -->
+  <tr><td bgcolor="#FFFFFF" style="background-color:#FFFFFF;padding:36px 40px 10px 40px;font-family:Arial,Helvetica,sans-serif;color:#152E47;">
+    <h1 style="margin:0px 0px 18px 0px;font-family:Marcellus,Georgia,'Times New Roman',serif;font-weight:normal;font-size:30px;line-height:1.2;color:#152E47;">Les prochains rendez-vous de L'Abside</h1>
+    <p style="margin:0px 0px 14px 0px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#152E47;">{% if contact.PRENOM %}Bonjour {{ contact.PRENOM }},{% else %}Bonjour,{% endif %}</p>
+    <p style="margin:0px 0px 14px 0px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#152E47;">Écrivez ici quelques lignes d'introduction : le thème du mois, un mot de l'équipe, une nouveauté de la saison…</p>
+  </td></tr>
+
+  <!-- Titre de section -->
+  <tr><td bgcolor="#FFFFFF" style="background-color:#FFFFFF;padding:20px 40px 16px 40px;font-family:Arial,Helvetica,sans-serif;">
+    <p style="margin:0px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.4;letter-spacing:2px;text-transform:uppercase;font-weight:bold;color:#B08A1E;">À ne pas manquer</p>
+  </td></tr>
+
+  <!-- Événement à la une : image -->
+  <tr><td bgcolor="#FFFFFF" style="background-color:#FFFFFF;padding:0px 40px 8px 40px;">
+    <a href="https://abside-culture.fr/agenda/pierre-et-mohamed"><img src="https://abside-culture.fr/agenda/pierre-et-mohamed/partage.jpg" width="520" alt="Pierre &amp; Mohamed, théâtre, samedi 6 février 2027" style="width:100%;max-width:520px;border-radius:20px;"></a>
+  </td></tr>
+
+  <!-- Événement à la une : texte et bouton -->
+  <tr><td bgcolor="#FFFFFF" style="background-color:#FFFFFF;padding:14px 40px 34px 40px;font-family:Arial,Helvetica,sans-serif;color:#152E47;">
+    <p style="margin:0px 0px 12px 0px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.4;"><span style="background-color:#1F4E8C;color:#FFFFFF;font-weight:bold;padding:4px 12px;border-radius:999px;">Théâtre</span></p>
+    <h2 style="margin:0px 0px 8px 0px;font-family:Marcellus,Georgia,'Times New Roman',serif;font-weight:normal;font-size:26px;line-height:1.25;color:#152E47;">Pierre &amp; Mohamed</h2>
+    <p style="margin:0px 0px 12px 0px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;font-weight:bold;color:#152E47;">Samedi 6 février 2027 à 20 h 30 · Église Saint-Étienne, Nice</p>
+    <p style="margin:0px 0px 22px 0px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#4D5866;">Le Théâtre de l'Abside présente Pierre &amp; Mohamed, d'Adrien Candiard.</p>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td data-role="cta-primary" bgcolor="#152E47" style="background-color:#152E47;border-radius:999px;padding:13px 28px 13px 28px;">
+        <a href="https://abside-culture.fr/agenda/pierre-et-mohamed" style="font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#FFFFFF;text-decoration:none;">Réserver ma place</a>
+      </td>
+    </tr></table>
+  </td></tr>
+
+  <!-- Séparateur -->
+  <tr><td bgcolor="#FFFFFF" style="background-color:#FFFFFF;padding:0px 40px 0px 40px;">
+    <table role="presentation" data-role="divider" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #D8CFB8;font-size:0px;line-height:0px;">&nbsp;</td></tr></table>
+  </td></tr>
+
+  <!-- Autre rendez-vous : bloc date à la couleur du type -->
+  <tr><td bgcolor="#FFFFFF" style="background-color:#FFFFFF;padding:18px 40px 18px 40px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="88" valign="top" bgcolor="#B4492C" style="width:88px;background-color:#B4492C;border-radius:44px 44px 0px 0px;padding:16px 6px 12px 6px;text-align:center;">
+        <p style="margin:0px;font-family:Marcellus,Georgia,serif;font-size:30px;line-height:1.1;text-align:center;color:#FFFFFF;">8</p>
+        <p style="margin:4px 0px 0px 0px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.4;font-weight:bold;text-transform:uppercase;letter-spacing:1px;text-align:center;color:#FFFFFF;">janv.</p>
+      </td>
+      <td width="432" valign="top" style="padding:2px 0px 0px 18px;">
+        <p style="margin:0px 0px 4px 0px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.4;font-weight:bold;text-transform:uppercase;letter-spacing:1px;color:#B4492C;">Conférence</p>
+        <p style="margin:0px 0px 6px 0px;font-family:Marcellus,Georgia,serif;font-size:20px;line-height:1.25;color:#152E47;"><a href="https://abside-culture.fr/agenda/conferences-art-et-foi" style="color:#152E47;text-decoration:none;">Conférences Art &amp; Foi</a></p>
+        <p style="margin:0px 0px 6px 0px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#4D5866;">Vendredi 8 janvier 2027 à 14 h 30 · Maison diocésaine, Nice</p>
+        <p style="margin:0px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;"><a href="https://abside-culture.fr/agenda/conferences-art-et-foi" style="color:#152E47;font-weight:bold;text-decoration:underline;">En savoir plus</a></p>
+      </td>
+    </tr></table>
+  </td></tr>
+
+  <!-- Séparateur -->
+  <tr><td bgcolor="#FFFFFF" style="background-color:#FFFFFF;padding:0px 40px 0px 40px;">
+    <table role="presentation" data-role="divider" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #D8CFB8;font-size:0px;line-height:0px;">&nbsp;</td></tr></table>
+  </td></tr>
+
+  <!-- Autre rendez-vous -->
+  <tr><td bgcolor="#FFFFFF" style="background-color:#FFFFFF;padding:18px 40px 18px 40px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="88" valign="top" bgcolor="#1F4E8C" style="width:88px;background-color:#1F4E8C;border-radius:44px 44px 0px 0px;padding:16px 6px 12px 6px;text-align:center;">
+        <p style="margin:0px;font-family:Marcellus,Georgia,serif;font-size:30px;line-height:1.1;text-align:center;color:#FFFFFF;">3</p>
+        <p style="margin:4px 0px 0px 0px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.4;font-weight:bold;text-transform:uppercase;letter-spacing:1px;text-align:center;color:#FFFFFF;">avril</p>
+      </td>
+      <td width="432" valign="top" style="padding:2px 0px 0px 18px;">
+        <p style="margin:0px 0px 4px 0px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.4;font-weight:bold;text-transform:uppercase;letter-spacing:1px;color:#1F4E8C;">Théâtre</p>
+        <p style="margin:0px 0px 6px 0px;font-family:Marcellus,Georgia,serif;font-size:20px;line-height:1.25;color:#152E47;"><a href="https://abside-culture.fr/agenda/reste-avec-nous" style="color:#152E47;text-decoration:none;">Reste avec nous</a></p>
+        <p style="margin:0px 0px 6px 0px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#4D5866;">Samedi 3 avril 2027 à 20 h 30 · Église Saint-Étienne, Nice</p>
+        <p style="margin:0px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;"><a href="https://abside-culture.fr/agenda/reste-avec-nous" style="color:#152E47;font-weight:bold;text-decoration:underline;">En savoir plus</a></p>
+      </td>
+    </tr></table>
+  </td></tr>
+
+  <!-- Séparateur -->
+  <tr><td bgcolor="#FFFFFF" style="background-color:#FFFFFF;padding:0px 40px 0px 40px;">
+    <table role="presentation" data-role="divider" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #D8CFB8;font-size:0px;line-height:0px;">&nbsp;</td></tr></table>
+  </td></tr>
+
+  <!-- Tout l'agenda -->
+  <tr><td align="center" bgcolor="#FFFFFF" style="background-color:#FFFFFF;padding:30px 40px 40px 40px;text-align:center;">
+    <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td data-role="cta-secondary" bgcolor="#E9BE4A" style="background-color:#E9BE4A;border-radius:999px;padding:13px 30px 13px 30px;">
+        <a href="https://abside-culture.fr/agenda" style="font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#152E47;text-decoration:none;">Voir tout l'agenda</a>
+      </td>
+    </tr></table>
+  </td></tr>
+
+  <!-- Soutenir -->
+  <tr><td bgcolor="#F4DE9E" style="background-color:#F4DE9E;padding:32px 40px 32px 40px;font-family:Arial,Helvetica,sans-serif;color:#152E47;">
+    <h2 style="margin:0px 0px 10px 0px;font-family:Marcellus,Georgia,'Times New Roman',serif;font-weight:normal;font-size:22px;line-height:1.3;color:#152E47;">Soutenir L'Abside</h2>
+    <p style="margin:0px 0px 18px 0px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#152E47;">L'association fait vivre le patrimoine religieux des Alpes-Maritimes grâce à ses bénévoles et à ses donateurs. Votre soutien compte.</p>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td data-role="cta-primary" bgcolor="#152E47" style="background-color:#152E47;border-radius:999px;padding:12px 26px 12px 26px;">
+        <a href="https://abside-culture.fr/soutenir" style="font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#FFFFFF;text-decoration:none;">Faire un don</a>
+      </td>
+    </tr></table>
+  </td></tr>
+
+  <!-- Pied de page -->
+  <tr><td align="center" bgcolor="#152E47" style="background-color:#152E47;padding:34px 40px 30px 40px;font-family:Arial,Helvetica,sans-serif;color:#FFFFFF;text-align:center;">
+    <img data-role="footer-logo" src="https://abside-culture.fr/images/logo-abside-blanc.png" width="85" alt="L'Abside" style="width:85px;max-width:85px;margin:0px auto 16px auto;">
+    <p style="margin:0px 0px 6px 0px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;text-align:center;color:#FFFFFF;">Centre culturel et touristique catholique des Alpes-Maritimes</p>
+    <p data-role="address" style="margin:0px 0px 6px 0px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;text-align:center;color:#FFFFFF;">23 avenue Sévigné, 06100 Nice · <a href="tel:+33614473042" style="color:#FFFFFF;text-decoration:none;">06 14 47 30 42</a></p>
+    <p style="margin:0px 0px 18px 0px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;text-align:center;color:#E9BE4A;"><a href="mailto:abside.association@gmail.com" style="color:#E9BE4A;text-decoration:none;">abside.association@gmail.com</a> · <a href="https://abside-culture.fr/" style="color:#E9BE4A;text-decoration:none;">abside-culture.fr</a></p>
+    <p data-role="unsubscribe" style="margin:0px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;text-align:center;color:#B9C3CE;">Vous recevez ce message parce que vous êtes inscrit aux informations de L'Abside. <a href="{{ unsubscribe }}" style="color:#B9C3CE;text-decoration:underline;">Se désinscrire</a></p>
+  </td></tr>
+
+</table>
+
+</td></tr>
+</table>
+</body>
+</html>
